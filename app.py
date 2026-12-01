@@ -162,6 +162,9 @@ def run_precip_query(period_key: str, network: str | None, params: list[str] | N
         }
         for sid, r in summary.iterrows()
     }
+    
+    print("Summary IDs:")
+    print(list(summary.index[:10]))
 
     return {
         "period": period_key,
@@ -223,12 +226,21 @@ def tooltip_children(row: pd.Series, precip: dict | None, unit: str, queried: bo
 
 def build_station_layers(network, params, show_grey, store, unit, show_labels):
     """Return (station markers, label markers, count text, colorbar children)."""
+    print("BUILD_STATION_LAYERS CALLED")
+    
+        
+  
+
     matching = filter_stations(network, params)
     marker_children: list = []
     label_children: list = []
 
     queried = bool(store and store.get("totals"))
     totals = store["totals"] if queried else {}
+
+    print("store =", store)
+    print("queried =", queried)
+    print("totals =", totals)
 
     # color range from the stations that are on screen with data
     vals = [totals[i]["mm"] for i in matching["id"]
@@ -244,7 +256,7 @@ def build_station_layers(network, params, show_grey, store, unit, show_labels):
         for _, r in grey.iterrows():
             marker_children.append(dl.CircleMarker(
                 center=[r["lat"], r["lon"]], radius=3, weight=1, color="#8a8a8a",
-                fillColor="#b5b5b5", fillOpacity=0.8,
+                fillColor="#b5b5b5", fillOpacity=0.8, fill=True,
                 children=dl.Tooltip(
                     f"{r['name']} ({r['id']}): does not report all selected parameters",
                     sticky=True)))
@@ -252,6 +264,14 @@ def build_station_layers(network, params, show_grey, store, unit, show_labels):
     for _, r in matching.iterrows():
         p = totals.get(r["id"])
         has_val = bool(p and p["mm"] is not None)
+        
+        """print(
+            r["id"],
+            queried,
+            has_val,
+            p,
+        )"""
+
         if queried and has_val:
             t = p["mm"] / vmax_mm if vmax_mm > 0 else 0.0
             fill, fill_op, dash = scale_color(t), 0.95, None
@@ -262,7 +282,7 @@ def build_station_layers(network, params, show_grey, store, unit, show_labels):
         outline = NETWORK_COLORS.get(r["network"], "#222222") if queried else "#222222"
         marker_children.append(dl.CircleMarker(
             center=[r["lat"], r["lon"]], radius=7, weight=2 if queried else 1,
-            color=outline, fillColor=fill, fillOpacity=fill_op, dashArray=dash,
+            color=outline, fillColor=fill, fillOpacity=fill_op, dashArray=dash, fill=True,
             children=dl.Tooltip(tooltip_children(r, p, unit, queried), sticky=True,
                                 className="station-tip")))
 
@@ -294,6 +314,13 @@ def build_station_layers(network, params, show_grey, store, unit, show_labels):
                             "width": "240px", "fontSize": "11px"}),
             html.Div(f"Total precipitation ({unit})", style={"fontSize": "11px", "color": "#555"}),
         ]
+    
+    """print("\nStation IDs:")
+    print(STATIONS["id"].head(10).tolist())
+
+    print("\nTotal IDs:")
+    print(list(totals.keys())[:10])"""
+
     return marker_children, label_children, count, colorbar
 
 
@@ -371,7 +398,10 @@ def map_layout() -> html.Div:
 
     map_panel = html.Div([
         dl.Map(
-            id="map", bounds=BOUNDS, style={"width": "100%", "height": "100%"},
+            id="map", 
+            center=[(miny + maxy) / 2, (minx + maxx) / 2],
+                zoom=9,
+            style={"width": "100%", "height": "100%"},
             children=[
                 dl.TileLayer(),
                 dl.GeoJSON(data=OUTLINE_GEOJSON,
@@ -463,4 +493,4 @@ def update_map(network, params, grey, store, unit, labels, cbar_style):
 
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run(debug=True, use_reloader=False,)
