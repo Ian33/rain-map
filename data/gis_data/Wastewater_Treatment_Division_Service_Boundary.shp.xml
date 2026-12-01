@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<metadata>
+	<idinfo>
+		<citation>
+			<citeinfo>
+				<origin>King County</origin>
+				<pubdate>20141010</pubdate>
+				<title>King County Wastewater Treatment Service Area - Major Lakes Removed</title>
+				<edition>One</edition>
+				<geoform>vector digital data</geoform>
+				<pubinfo>
+					<pubplace>King County, WA</pubplace>
+					<publish>King County</publish>
+				</pubinfo>
+				<othercit>None</othercit>
+			</citeinfo>
+		</citation>
+		<descript>
+			<abstract>King County Wastewater Treatment Service Area - Major Lakes Have been removed</abstract>
+			<purpose>King County Wastewater Treatment Service Area - Major Lakes Have been removed</purpose>
+		</descript>
+		<timeperd>
+			<timeinfo>
+				<rngdates>
+					<begdate>20150101</begdate>
+				</rngdates>
+			</timeinfo>
+			<current>Wastewater Treatement Division's service boundary, this coverage includes all landmass within the service area. Puget Sound, Lake Washington and Lake Sammamish has been removed from this coverage. Duwamish, ship canal and major rivers are not removed from this coverage. This is a very good coverage for small scale maps, to show the Service Area as a whole</current>
+		</timeperd>
+		<status>
+			<progress>Complete</progress>
+			<update>As needed</update>
+		</status>
+		<spdom>
+			<bounding>
+				<westbc>-122.526265</westbc>
+				<eastbc>-121.879366</eastbc>
+				<northbc>47.897326</northbc>
+				<southbc>47.222997</southbc>
+			</bounding>
+		</spdom>
+		<keywords>
+			<theme>
+				<themekt>Not applicable</themekt>
+				<themekey>utility</themekey>
+				<themekey>modeling</themekey>
+				<themekey>basins</themekey>
+			</theme>
+			<theme>
+				<themekt>ISO 19115 Topic Categories</themekt>
+				<themekey>utilitiesCommunication</themekey>
+			</theme>
+			<place>
+				<placekt>Not applicable</placekt>
+				<placekey>Pacific NW</placekey>
+				<placekey>King County</placekey>
+				<placekey>WA</placekey>
+				<placekey>Washington state</placekey>
+			</place>
+		</keywords>
+		<accconst>None</accconst>
+		<useconst>King County data are made available with the understanding that they shall be used exclusively by the obtainer or his/her authorized agents. Digital products may not be reproduced or redistributed in any form or by any means without the express written authorization of King County.</useconst>
+		<ptcontac>
+			<cntinfo>
+				<cntorgp>
+					<cntorg>King County Wastewater Treatment DIvision</cntorg>
+					<cntper>Shari Cross</cntper>
+				</cntorgp>
+				<cntpos>Senior GIS Specialist</cntpos>
+				<cntaddr>
+					<addrtype>mailing</addrtype>
+					<address>201 S. Jackson St.</address>
+					<city>Seattle</city>
+					<state>Washington</state>
+					<postal>98104</postal>
+					<country>US</country>
+				</cntaddr>
+				<cntvoice>206-477-4467</cntvoice>
+				<cntemail>shari.cross@kingcounty.gov</cntemail>
+			</cntinfo>
+		</ptcontac>
+		<browse>
+			<browsen>http://www5.kingcounty.gov/sdc/DataImages/wtdserv_carto.jpg</browsen>
+			<browsed>JPG File of layer overlain on base of WA counties or local cities</browsed>
+			<browset>JPG</browset>
+		</browse>
+		<datacred>King County Wastewater GIS</datacred>
+		<native>Esri ArcGIS 13.5.0.57366</native>
+	</idinfo>
+	<spdoinfo>
+		<direct>Vector</direct>
+		<ptvctinf>
+			<sdtsterm>
+				<sdtstype>GT-polygon composed of chains</sdtstype>
+				<ptvctcnt>1</ptvctcnt>
+			</sdtsterm>
+		</ptvctinf>
+	</spdoinfo>
+	<eainfo>
+		<detailed>
+			<enttyp>
+				<enttypl>plibrary.UTILITY.WTDSERV_General_Area</enttypl>
+				<enttypd>area data table</enttypd>
+				<enttypds>King County</enttypds>
+			</enttyp>
+			<attr>
+				<attrlabl>OBJECTID</attrlabl>
+				<attrdef>Internal feature number.</attrdef>
+				<attrdefs>Esri</attrdefs>
+				<attrdomv>
+					<udom>Sequential unique whole numbers that are automatically generated.</udom>
+				</attrdomv>
+			</attr>
+			<attr>
+				<attrlabl>FLOW</attrlabl>
+				<attrdefs>King County</attrdefs>
+				<attrdomv>
+					<edom>
+						<edomv>WTD Service Area-Big Lakes and Puget Sound Taken *</edomv>
+						<edomvds>King County</edomvds>
+					</edom>
+				</attrdomv>
+			</attr>
+			<attr>
+				<attrlabl>SHAPE</attrlabl>
+				<attrdef>Feature geometry.</attrdef>
+				<attrdefs>Esri</attrdefs>
+				<attrdomv>
+					<udom>Coordinates defining the features.</udom>
+				</attrdomv>
+			</attr>
+			<attr>
+				<attrlabl>SUM_SWRDACRE</attrlabl>
+				<attrdef>Total Sewered Acres</attrdef>
+				<attrdefs>King County Wastewater GIS</attrdefs>
+			</attr>
+			<attr>
+				<attrlabl>SUM_LANDACRE</attrlabl>
+				<attrdef>Total Land Acres</attrdef>
+				<attrdefs>King County Wastewater GIS</attrdefs>
+			</attr>
+			<attr>
+				<attrlabl>SUM_H2OACRE</attrlabl>
+				<attrdef>Total Water Acres</attrdef>
+				<attrdefs>King County Wastewater GIS</attrdefs>
+			</attr>
+			<attr>
+				<attrlabl>SHAPE.STArea()</attrlabl>
+			</attr>
+			<attr>
+				<attrlabl>SHAPE.STLength()</attrlabl>
+			</attr>
+		</detailed>
+		<overview>
+			<eadetcit>King County</eadetcit>
+		</overview>
+	</eainfo>
+	<distinfo>
+		<distrib>
+			<cntinfo>
+				<cntorgp>
+					<cntorg>KCGIS Center</cntorg>
+					<cntper>Cheryl Wilder</cntper>
+				</cntorgp>
+				<cntpos>Data Sales Coordinator</cntpos>
+				<cntaddr>
+					<addrtype>mailing and physical</addrtype>
+					<address>201 S Jackson St, Suite 706</address>
+					<city>Seattle</city>
+					<state>WA</state>
+					<postal>98104</postal>
+					<country>US</country>
+				</cntaddr>
+				<cntvoice>206-477-4421</cntvoice>
+			</cntinfo>
+		</distrib>
+		<resdesc>/plibrary2/utility/shapes/polygon/wtdserv_carto.shp</resdesc>
+		<distliab>King County disclaims any warranty of use of any digital product or data beyond that for which it was designed.</distliab>
+		<stdorder>
+			<digform>
+				<digtinfo>
+					<formname>featureclass and shapefile</formname>
+				</digtinfo>
+			</digform>
+			<fees>Contact KCGIS Client Services for the cost of reproduction - http://www.kingcounty.gov/operations/GIS/GISData/GISDataDistribution.aspx</fees>
+		</stdorder>
+	</distinfo>
+	<metainfo>
+		<metd>20260912</metd>
+		<metc>
+			<cntinfo>
+				<cntorgp>
+					<cntorg>King County Wastewater Treatment DIvision</cntorg>
+					<cntper>Shari Cross</cntper>
+				</cntorgp>
+				<cntpos>Senior GIS Specialist</cntpos>
+				<cntaddr>
+					<addrtype>mailing</addrtype>
+					<address>201 S. Jackson St.</address>
+					<city>Seattle</city>
+					<state>Washington</state>
+					<postal>98104</postal>
+					<country>US</country>
+				</cntaddr>
+				<cntvoice>206-477-4467</cntvoice>
+				<cntemail>shari.cross@kingcounty.gov</cntemail>
+			</cntinfo>
+		</metc>
+		<metstdn>FGDC Content Standard for Digital Geospatial Metadata</metstdn>
+		<metstdv>FGDC-STD-001-1998</metstdv>
+		<mettc>local time</mettc>
+	</metainfo>
+	<Esri><CreaDate>20261020</CreaDate><CreaTime>20155400</CreaTime><ArcGISFormat>1.0</ArcGISFormat><SyncOnce>TRUE</SyncOnce></Esri></metadata>

@@ -388,6 +388,11 @@ def _in_period(
     daily: pd.DataFrame,
     period: Period,
 ) -> pd.DataFrame:
+    """    print("period start:", period.start)
+    print("period end:", period.end)
+
+    print("daily min:", daily["date"].min())
+    print("daily max:", daily["date"].max())"""
 
     return daily[
         (daily["date"] >= period.start)
@@ -424,6 +429,12 @@ def summarize(
     ] = float("nan")
 
     out["days_expected"] = period.expected_days
+    
+    d = _in_period(daily, period)
+
+    """print("Rows before filter:", len(daily))
+    print("Rows after filter:", len(d))"""
+
 
     return out
 
