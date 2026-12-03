@@ -36,14 +36,14 @@ load_dotenv(ROOT_DIR / ".env")
 # Read ini
 config = configparser.ConfigParser()
 
-print(os.path.abspath("gdata_config.ini"))
+#print(os.path.abspath("gdata_config.ini"))
 
-print("loaded files:", config.read('gdata_config.ini'))
-print("sections:", config.sections())
+#print("loaded files:", config.read('gdata_config.ini'))
+#print("sections:", config.sections())
 
 
-print("sections:", config.sections())
-print("has precipitation:", config.has_section("precipitation"))
+#print("sections:", config.sections())
+#print("has precipitation:", config.has_section("precipitation"))
 
 
 # --------------------------------------------------
@@ -60,7 +60,7 @@ st.set_page_config(
     layout="wide"
 )
 
-st.title("Monitoring Sites")
+#st.title("Monitoring Sites")
 
 
 # ==================================================
@@ -209,12 +209,12 @@ def get_noaa_total_precipitation(station_id, start_date, end_date):
         params=params
     )
     
-    print(response.url)
-    print(response.status_code)
-    print(response.text)
+    #print(response.url)
+    #print(response.status_code)
+    #print(response.text)
     
-    print(NOAA_TOKEN)
-    print(len(NOAA_TOKEN))
+    #print(NOAA_TOKEN)
+    #print(len(NOAA_TOKEN))
 
     if response.status_code != 200:
         return np.nan
@@ -459,7 +459,7 @@ wtd_union = wtd.dissolve()
 # ==================================================
 # SIDEBAR
 # ==================================================
-
+st.sidebar.title("Monitoring Sites")
 parameters = ["All"] + sorted(sites["parameter"].unique())
 
 selected_parameter = st.sidebar.selectbox(
@@ -690,8 +690,8 @@ if (
 # COLORMAP
 # ==================================================
 
-print(display_sites["rainfall"].dtype)
-print(display_sites["rainfall"].describe())
+#print(display_sites["rainfall"].dtype)
+#print(display_sites["rainfall"].describe())
 
 rainfall_colormap = None
 
@@ -705,13 +705,13 @@ if (
         errors="coerce"
     ).dropna()
 
-    print(f"Valid rainfall records: {len(valid_rainfall)}")
+    #print(f"Valid rainfall records: {len(valid_rainfall)}")
 
     if len(valid_rainfall) > 0:
 
         max_rain = float(valid_rainfall.max())
 
-        print(f"Max rainfall: {max_rain}")
+        #print(f"Max rainfall: {max_rain}")
 
         rainfall_colormap = cm.LinearColormap(
             colors=["green", "yellow", "orange", "red"],
@@ -774,8 +774,8 @@ for _, row in display_sites.iterrows():
         records = row.get("records")
         expected = row.get("expected_records")
         pct = row.get("pct_complete")
-        print("row")
-        print(f"records {records} expected {expected} pct {pct}")
+        #print("row")
+        #print(f"records {records} expected {expected} pct {pct}")
         if pd.notna(records) and pd.notna(expected) and pd.notna(pct):
             popup_html += (
                 f"<br><b>Records:</b> {int(records)}"
