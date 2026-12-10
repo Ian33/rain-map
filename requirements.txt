@@ -16,3 +16,4 @@ scipy>=1.14
 shapely>=2.0
 sqlalchemy>=2.0
 pyogrio>=0.10
+rasterio==1.5.2
