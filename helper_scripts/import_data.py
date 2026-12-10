@@ -37,14 +37,14 @@ load_dotenv(ROOT_DIR / ".env")
 # Read ini
 config = configparser.ConfigParser()
 
-print(os.path.abspath("gdata_config.ini"))
+#print(os.path.abspath("gdata_config.ini"))
 
-print("loaded files:", config.read('gdata_config.ini'))
-print("sections:", config.sections())
+#print("loaded files:", config.read('gdata_config.ini'))
+#print("sections:", config.sections())
 
 
-print("sections:", config.sections())
-print("has precipitation:", config.has_section("precipitation"))
+#print("sections:", config.sections())
+#print("has precipitation:", config.has_section("precipitation"))
 
 
 SQL_String = pyodbc.connect(
@@ -307,7 +307,7 @@ def sql_statistics(parameter, site_sql_id):
                         min_corrected_data = result._mapping['min_value']
                         max_corrected_data = result._mapping['max_value']
                 except Exception as e:
-                        print(f"Error occurred: {e}")  # This will show you what's wrong
+                        #print(f"Error occurred: {e}")  # This will show you what's wrong
                         min_corrected_data = np.nan
                         max_corrected_data = np.nan
                 min_derived_parameter = np.nan
@@ -329,7 +329,7 @@ def sql_statistics(parameter, site_sql_id):
                         min_derived_parameter = result._mapping['min_derived_parameter']  # Fixed
                         max_derived_parameter = result._mapping['max_derived_parameter']  # Fixed
                 except Exception as e:
-                        print(f"Error occurred: {e}")  # Added error printing
+                        #print(f"Error occurred: {e}")  # Added error printing
                         min_corrected_data = np.nan
                         max_corrected_data = np.nan
                         min_derived_parameter = np.nan
@@ -617,10 +617,10 @@ def get_all_observations():
         #return observations
 
 def usgs_data_import(site_name, site_number, parameter, start_date, end_date):
-        print(datetime.now().strftime("%H:%M:%S"),"     USGS data import")
-        print(datetime.now().strftime("%H:%M:%S"),"         USGS data import - initial site name", site_name)
-        print(datetime.now().strftime("%H:%M:%S"),"         USGS data import - initial site name", site_number)
-        print(datetime.now().strftime("%H:%M:%S"),"         USGS data import - initial parameter", parameter)
+        #print(datetime.now().strftime("%H:%M:%S"),"     USGS data import")
+        #print(datetime.now().strftime("%H:%M:%S"),"         USGS data import - initial site name", site_name)
+        #print(datetime.now().strftime("%H:%M:%S"),"         USGS data import - initial site name", site_number)
+        #print(datetime.now().strftime("%H:%M:%S"),"         USGS data import - initial parameter", parameter)
         from data_cleaning import reformat_data
         if start_date != "" and end_date != "":
                 start_date = start_date.strftime("%Y-%m-%dT%H:%M")
@@ -655,7 +655,7 @@ def usgs_data_import(site_name, site_number, parameter, start_date, end_date):
                         parameter_number = "62614"
                 else:
                        parameter_number = "00060"
-                print(datetime.now().strftime("%H:%M:%S"),"      USGS data import site_number:", site_number, "parameter_number:", parameter_number)
+                #print(datetime.now().strftime("%H:%M:%S"),"      USGS data import site_number:", site_number, "parameter_number:", parameter_number)
                 # Example query parameters (replace with your values)
                 #site_number = '12119000'
                 #start_date = '2022-01-10T00:00'
@@ -669,8 +669,8 @@ def usgs_data_import(site_name, site_number, parameter, start_date, end_date):
                 #00065 = water level
                 url = f'https://waterservices.usgs.gov/nwis/iv/?sites={site_number}&parameterCd={parameter_number}&startDT={start_date}-07:00&endDT={end_date}-07:00&siteStatus=all&format=rdb'
                 df = pd.read_csv(url, delimiter='\t', comment='#', skiprows=30, header=None, names=['site_number', 'datetime', 'timezone', 'comparison', 'status'])
-                print(datetime.now().strftime("%H:%M:%S"),"     USGS data import df")
-                print(df.head(4))
+                #print(datetime.now().strftime("%H:%M:%S"),"     USGS data import df")
+                #print(df.head(4))
                # print(pd.read_csv(url, delimiter='\t', comment='#', skiprows=1, header=None, names=['site_number', 'datetime', 'timezone', 'comparison', 'status']))
                 df = df.reset_index(drop=True)
               # Convert to UTC
@@ -687,8 +687,8 @@ def usgs_data_import(site_name, site_number, parameter, start_date, end_date):
                 #df['datetime'] = (pd.to_datetime(startDate).to_pydatetime()) - timedelta(hours=(7))
 
                 df = reformat_data(df)
-                print(datetime.now().strftime("%H:%M:%S"),"     USGS data import reformatted df")
-                print(df.head(4))
+                #print(datetime.now().strftime("%H:%M:%S"),"     USGS data import reformatted df")
+                #print(df.head(4))
                 return df
                 # Make the API request
                 #response = requests.get(api_url)
@@ -743,7 +743,7 @@ def noaa_data_import(site_name, parameter, start_date, end_date):
         # Check for success
         if response.status_code == 200:
                 data = response.json()
-                print(f"Datatypes measured at {STATION_ID}:\n")
+                #print(f"Datatypes measured at {STATION_ID}:\n")
         for dt in data.get("results", []):
                 print(f"{dt['id']}: {dt['name']}")
         else:
@@ -780,7 +780,7 @@ def noaa_data_import(site_name, parameter, start_date, end_date):
         if response.status_code == 200:
                 results = response.json().get("results", [])
                 if results:
-                        print("Date\t\tSunshine Value")
+                        #print("Date\t\tSunshine Value")
                         for item in results:
                                 date = item['date'][:10]
                                 value = item['value']
@@ -834,7 +834,7 @@ def get_rating_points_and_list(site_sql_id): # for rating analysis
             WHERE 
                 r.G_ID = '{str(site_sql_id)}';
         """, conn)
-        print(rating_points)
+        #print(rating_points)
         rating_points = rating_points.sort_values(by = ["rating", "stage_rating"])
         rating_points = rating_points.set_index("rating")
         
@@ -927,6 +927,7 @@ def get_all_sites():
                 G_ID as site_sql_id,
                 LAT as latitude,
                 LON as longitude,
+                Elevation as elevation,
                 'King County Gaging' as organization,
                 Precip as precipitation,
                 Turbidity as turbidity,
@@ -985,7 +986,7 @@ def get_all_sites():
         latitude = row['latitude']
         longitude = row['longitude']
         organization = row["organization"]
-
+        elevation = row["elevation"]
         for col_name, param_name in parameters.items():
             if row[col_name]:
                 transformed_rows.append({
@@ -994,7 +995,8 @@ def get_all_sites():
                     'latitude': latitude,
                     'longitude': longitude,
                     'parameter': param_name,
-                    'organization': organization
+                    'organization': organization,
+                    'elevation': elevation
                 })
 
     

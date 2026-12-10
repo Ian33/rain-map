@@ -1,11 +1,18 @@
-sqlalchemy-2.1.9
-Successfully installed dotenv-0.9.9 python-dotenv-1.2.4
-streamlit-1.67.0
-pandas  (3.1.1)
-folium-1.0.0
- streamlit_folium-0.27.4
- geopandas  (1.2.0)
-numpy (2.5.5)
- matplotlib-3.11.2-cp3
-scipy-1.18.1
-shapely 2.2.0
+dash>=2.18
+dash-leaflet>=1.0
+
+geopandas>=1.0
+matplotlib>=3.8
+numpy>=2.0
+pandas>=2.2
+
+plotly>=5.24
+
+pyodbc>=5.1
+python-dotenv>=1.0
+requests>=2.32
+
+scipy>=1.14
+shapely>=2.0
+sqlalchemy>=2.0
+pyogrio>=0.10

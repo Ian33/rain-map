@@ -28,9 +28,9 @@ print("Token Loaded:", TOKEN is not None)
 # LOAD SERVICE AREA
 # --------------------------------------------------
 
-wria = gpd.read_file(
-    r"data\gis_data\Wastewater_Treatment_Division_Service_Boundary.shp"
-)
+#wria = gpd.read_file( r"data\gis_data\Wastewater_Treatment_Division_Service_Boundary.shp")
+
+wria = gpd.read_file(r'data\gis_data\WRIA_boundaries_derived_from_terrain_data.shp')
 
 wria = wria.to_crs("EPSG:4326")
 
@@ -99,7 +99,9 @@ def get_noaa_stations():
 # --------------------------------------------------
 
 stations_df = get_noaa_stations()
-
+print("stations_df")
+print(stations_df)
+print(stations_df.columns)
 print(
     f"Downloaded "
     f"{len(stations_df)} stations"
@@ -124,7 +126,7 @@ stations_gdf = gpd.GeoDataFrame(
 # BUFFER FILTER
 # --------------------------------------------------
 
-buffer_miles = 2
+buffer_miles = 25
 
 buffer_distance = (
     buffer_miles * 1609.34
@@ -244,6 +246,47 @@ stations_df["parameter"] = "precipitation"
 # --------------------------------------------------
 # SAVE
 # --------------------------------------------------
+print(stations_df)
+exclude_sites = [
+    "LAKELAND NORTH 0.5 ENE, WA US",
+    "SEATTLE 6.3 S, WA US",
+    "RENTON 0.5 SSW, WA US",
+    "REDMOND 1.7 N, WA US",
+    "REDMOND 1.0 N, WA US",
+    "MATTHEWS BEACH 0.4 NW, WA US",
+    "WEALLUP LAKE 1.9 WNW, WA US",
+    "ARLINGTON 1.2 SE, WA US",
+    "LYNNWOOD 0.7 WNW, WA US",
+    "EVERETT, WA US",
+    "STARTUP 1 E, WA US",
+    "INDEX 7.5 NE, WA US",
+    "FIRE TRAINING ACADEMY WASHINGT, WA US",
+    "NORTH BEND 3.7 SSE, WA US",
+    "CEDAR LAKE, WA US",
+    "PALMER 3 ESE, WA US",
+    "GREENWATER WASHINGTON, WA US",
+    "TACOMA 1.1 NW, WA US",
+    "CAYUSE PASS, WA US",
+    "MORSE LAKE, WA US",
+    "MOWICH, WA US",
+    "TACOMA MCCHORD AFB, WA US",
+    "MCMILLIN RESERVOIR, WA US",
+    "SOUTH HILL 3.3 WSW, WA US",
+    "PARKLAND 0.9 NE, WA US",
+    "FISH LAKE, WA US",
+    "EASTON, WA US",
+    "STAMPEDE PASS, WA US",
+    "HYAK, WA US",
+    "RAINIER PARADISE RANGER STATION, WA US",
+    "MUD MOUNTAIN DAM, WA US",
+    "HUCKLEBERRY CREEK, WA US",
+    "BUMPING RIDGE, WA US",
+]
+
+stations_df = stations_df[
+    ~stations_df["site_id"].isin(exclude_sites)
+]
+
 
 stations_df.to_csv(
     r"data\noaa_stations.csv",

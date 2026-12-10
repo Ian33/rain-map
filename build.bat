@@ -6,7 +6,7 @@ echo ========================================
 
 set PY=
 
-py -3 --version >nul 2>&1 && set PY=py -3
+py -3.12 --version >nul 2>&1 && set PY=py -3.12
 
 if not defined PY (
     python --version >nul 2>&1 && set PY=python
@@ -31,15 +31,14 @@ if not exist .venv\Scripts\python.exe (
 
 call .venv\Scripts\activate || goto :fail
 
-python -m pip install --upgrade pip
+python -m pip install --upgrade pip || goto :fail
 
-python -m pip install ^
-    dash ^
-    dash-leaflet ^
-    geopandas ^
-    pandas ^
-    shapely ^
-    pyogrio
+if not exist requirements.txt (
+    echo requirements.txt not found.
+    goto :fail
+)
+
+python -m pip install -r requirements.txt || goto :fail
 
 echo.
 echo Environment ready.
